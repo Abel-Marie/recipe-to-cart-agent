@@ -1,0 +1,21 @@
+{
+  "n_queries": 100,
+  "store_id": "S02",
+  "metrics": {
+    "dense": {
+      "recall@10": 0.927,
+      "hit@1": 0.82,
+      "mrr": 0.8588
+    },
+    "sparse": {
+      "recall@10": 0.8875,
+      "hit@1": 0.81,
+      "mrr": 0.8404
+    },
+    "hybrid": {
+      "recall@10": 0.934,
+      "hit@1": 0.83,
+      "mrr": 0.8658
+    }
+  }
+}

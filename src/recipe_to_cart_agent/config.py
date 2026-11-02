@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="R2C_", env_file=".env", extra="ignore")
 
     data_dir: Path = REPO_ROOT / "data"
+    catalog_path: Path | None = None  # override for the generated SQLite catalog
     seed: int = 42
     promo_week: int = Field(default=1, ge=1, le=4)
     default_store: str = "S02"
@@ -47,7 +48,7 @@ class Settings(BaseSettings):
 
     @property
     def catalog_db(self) -> Path:
-        return self.catalog_dir / "catalog.sqlite"
+        return self.catalog_path or self.catalog_dir / "catalog.sqlite"
 
     @property
     def trace_dir(self) -> Path:
