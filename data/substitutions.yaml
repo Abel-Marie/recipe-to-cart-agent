@@ -1,0 +1,230 @@
+# Curated substitution pairs used by the `find_substitutes` MCP tool.
+#
+# original_key:
+#   - {sub: substitute_key, ratio: R, note: "..."}
+#
+# `ratio` converts a quantity of the original (in the original's base unit, see
+# ingredients.yaml) into the substitute's base unit: required_sub = required_original * ratio.
+# Entries are listed in order of culinary preference. Which entries satisfy a diet is derived
+# from the substitute's KB dietary tags, not stored here.
+
+butter:
+  - {sub: vegan_butter, ratio: 1.0, note: "1:1 plant-based sticks"}
+  - {sub: olive_oil, ratio: 0.78, note: "use 3/4 the volume; best for sauteing"}
+  - {sub: vegetable_oil, ratio: 0.78, note: "use 3/4 the volume; neutral flavor for baking"}
+whole_milk:
+  - {sub: oat_milk, ratio: 1.0, note: "1:1, creamiest dairy-free option"}
+  - {sub: soy_milk, ratio: 1.0, note: "1:1, closest protein content"}
+  - {sub: almond_milk, ratio: 1.0, note: "1:1, thinner body"}
+  - {sub: half_and_half, ratio: 1.0, note: "richer; dilute with water if desired"}
+heavy_cream:
+  - {sub: coconut_cream, ratio: 1.0, note: "1:1, whips when chilled"}
+  - {sub: half_and_half, ratio: 1.0, note: "will not whip; fine in sauces"}
+half_and_half:
+  - {sub: whole_milk, ratio: 1.0, note: "lighter body"}
+  - {sub: oat_milk, ratio: 1.0, note: "dairy-free"}
+  - {sub: coconut_milk, ratio: 1.0, note: "dairy-free, adds coconut flavor"}
+buttermilk:
+  - {sub: whole_milk, ratio: 1.0, note: "add 1 tbsp lemon juice per cup"}
+  - {sub: greek_yogurt, ratio: 1.0, note: "thin with water to pouring consistency"}
+  - {sub: oat_milk, ratio: 1.0, note: "dairy-free; add 1 tbsp vinegar per cup"}
+sour_cream:
+  - {sub: greek_yogurt, ratio: 1.0, note: "1:1, tangier"}
+  - {sub: plain_coconut_yogurt, ratio: 1.0, note: "dairy-free"}
+greek_yogurt:
+  - {sub: sour_cream, ratio: 1.0, note: "1:1, richer"}
+  - {sub: plain_coconut_yogurt, ratio: 1.0, note: "dairy-free"}
+cream_cheese:
+  - {sub: greek_yogurt, ratio: 1.0, note: "strain first for spreads"}
+  - {sub: plain_coconut_yogurt, ratio: 1.0, note: "dairy-free, softer set"}
+cheddar:
+  - {sub: vegan_cheddar, ratio: 1.0, note: "1:1 dairy-free shreds"}
+  - {sub: mozzarella, ratio: 1.0, note: "milder flavor"}
+mozzarella:
+  - {sub: vegan_mozzarella, ratio: 1.0, note: "1:1 dairy-free shreds"}
+  - {sub: cheddar, ratio: 1.0, note: "sharper flavor"}
+parmesan:
+  - {sub: nutritional_yeast, ratio: 0.5, note: "half the weight for a savory, dairy-free topping"}
+  - {sub: feta, ratio: 1.0, note: "saltier and softer"}
+feta:
+  - {sub: parmesan, ratio: 0.6, note: "use less; saltier"}
+  - {sub: tofu, ratio: 1.0, note: "crumble and season for a dairy-free feta"}
+eggs:
+  - {sub: flaxseed_meal, ratio: 7.0, note: "1 tbsp flax meal + 3 tbsp water per egg"}
+  - {sub: banana, ratio: 0.5, note: "1/4 cup mashed banana per egg; sweet bakes only"}
+chicken_broth:
+  - {sub: vegetable_broth, ratio: 1.0, note: "1:1"}
+  - {sub: beef_broth, ratio: 1.0, note: "darker, richer flavor"}
+beef_broth:
+  - {sub: vegetable_broth, ratio: 1.0, note: "1:1"}
+  - {sub: chicken_broth, ratio: 1.0, note: "lighter flavor"}
+vegetable_broth:
+  - {sub: chicken_broth, ratio: 1.0, note: "not vegetarian"}
+soy_sauce:
+  - {sub: tamari, ratio: 1.0, note: "1:1, gluten-free"}
+worcestershire:
+  - {sub: soy_sauce, ratio: 1.0, note: "vegetarian; add a pinch of sugar"}
+fish_sauce:
+  - {sub: soy_sauce, ratio: 1.0, note: "vegetarian; less funk"}
+  - {sub: tamari, ratio: 1.0, note: "vegetarian and gluten-free"}
+spaghetti:
+  - {sub: penne, ratio: 1.0, note: "any dried pasta works"}
+  - {sub: elbow_macaroni, ratio: 1.0, note: "any dried pasta works"}
+penne:
+  - {sub: spaghetti, ratio: 1.0, note: "any dried pasta works"}
+  - {sub: elbow_macaroni, ratio: 1.0, note: "similar short shape"}
+elbow_macaroni:
+  - {sub: penne, ratio: 1.0, note: "similar short shape"}
+  - {sub: spaghetti, ratio: 1.0, note: "break into pieces"}
+egg_noodles:
+  - {sub: spaghetti, ratio: 1.0, note: "egg-free"}
+  - {sub: penne, ratio: 1.0, note: "egg-free"}
+lasagna_noodles:
+  - {sub: penne, ratio: 1.0, note: "bake as a pasta casserole"}
+ap_flour:
+  - {sub: gf_flour, ratio: 1.0, note: "1:1 gluten-free blend"}
+panko:
+  - {sub: rolled_oats, ratio: 1.0, note: "pulse briefly in a blender"}
+  - {sub: tortilla_chips, ratio: 1.0, note: "crushed; gluten-free"}
+sandwich_bread:
+  - {sub: gf_bread, ratio: 1.0, note: "gluten-free loaf"}
+flour_tortillas:
+  - {sub: corn_tortillas, ratio: 1.0, note: "gluten-free; warm before folding"}
+hamburger_buns:
+  - {sub: gf_bread, ratio: 0.14, note: "two slices per bun"}
+graham_crackers:
+  - {sub: rolled_oats, ratio: 1.0, note: "toast with butter for a crust"}
+quinoa:
+  - {sub: brown_rice, ratio: 1.0, note: "longer cooking time"}
+  - {sub: white_rice, ratio: 1.0, note: "softer texture"}
+white_rice:
+  - {sub: brown_rice, ratio: 1.0, note: "longer cooking time"}
+  - {sub: quinoa, ratio: 1.0, note: "higher protein"}
+brown_rice:
+  - {sub: white_rice, ratio: 1.0, note: "shorter cooking time"}
+  - {sub: quinoa, ratio: 1.0, note: "higher protein"}
+cilantro:
+  - {sub: parsley, ratio: 1.0, note: "milder, no citrus note"}
+parsley:
+  - {sub: cilantro, ratio: 1.0, note: "stronger flavor"}
+basil:
+  - {sub: italian_seasoning, ratio: 0.33, note: "dried: one third of the fresh weight"}
+  - {sub: parsley, ratio: 0.042, note: "fresh herb, different flavor"}
+thyme:
+  - {sub: rosemary, ratio: 1.0, note: "use a little less; stronger"}
+  - {sub: italian_seasoning, ratio: 0.33, note: "dried blend"}
+rosemary:
+  - {sub: thyme, ratio: 1.0, note: "milder"}
+  - {sub: italian_seasoning, ratio: 0.33, note: "dried blend"}
+oregano:
+  - {sub: italian_seasoning, ratio: 1.0, note: "1:1 dried blend"}
+green_onion:
+  - {sub: red_onion, ratio: 0.5, note: "finely minced, half the amount"}
+  - {sub: yellow_onion, ratio: 0.5, note: "finely minced, half the amount"}
+yellow_onion:
+  - {sub: red_onion, ratio: 1.0, note: "1:1"}
+red_onion:
+  - {sub: yellow_onion, ratio: 1.0, note: "1:1"}
+lime:
+  - {sub: lemon, ratio: 1.0, note: "1:1 juice and zest"}
+lemon:
+  - {sub: lime, ratio: 1.0, note: "1:1 juice and zest"}
+shrimp:
+  - {sub: cod, ratio: 1.0, note: "cut into chunks"}
+  - {sub: chicken_breast, ratio: 1.0, note: "cut into bite-size pieces"}
+  - {sub: tofu, ratio: 1.0, note: "vegan; press and cube"}
+cod:
+  - {sub: salmon, ratio: 1.0, note: "richer"}
+  - {sub: shrimp, ratio: 1.0, note: "shorter cooking time"}
+salmon:
+  - {sub: cod, ratio: 1.0, note: "leaner"}
+chicken_breast:
+  - {sub: chicken_thighs, ratio: 1.0, note: "juicier, cook a little longer"}
+  - {sub: tofu, ratio: 1.0, note: "vegan; press and cube"}
+chicken_thighs:
+  - {sub: chicken_breast, ratio: 1.0, note: "leaner; do not overcook"}
+whole_chicken:
+  - {sub: chicken_thighs, ratio: 0.7, note: "bone-in weight to boneless"}
+ground_beef:
+  - {sub: ground_turkey, ratio: 1.0, note: "leaner"}
+  - {sub: lentils, ratio: 0.4, note: "vegan; dry weight of lentils"}
+ground_turkey:
+  - {sub: ground_beef, ratio: 1.0, note: "richer"}
+  - {sub: lentils, ratio: 0.4, note: "vegan; dry weight of lentils"}
+italian_sausage:
+  - {sub: ground_turkey, ratio: 1.0, note: "add fennel and red pepper flakes"}
+pork_tenderloin:
+  - {sub: chicken_breast, ratio: 1.0, note: "similar lean cut"}
+beef_chuck:
+  - {sub: pork_tenderloin, ratio: 1.0, note: "shorter braise"}
+walnuts:
+  - {sub: almonds, ratio: 1.0, note: "1:1"}
+  - {sub: pine_nuts, ratio: 1.0, note: "pricier"}
+almonds:
+  - {sub: walnuts, ratio: 1.0, note: "1:1"}
+pine_nuts:
+  - {sub: walnuts, ratio: 1.0, note: "toast first"}
+  - {sub: almonds, ratio: 1.0, note: "slivered"}
+honey:
+  - {sub: maple_syrup, ratio: 0.7, note: "vegan; similar sweetness by volume"}
+sugar:
+  - {sub: brown_sugar, ratio: 1.0, note: "adds molasses note"}
+brown_sugar:
+  - {sub: sugar, ratio: 1.0, note: "add 1 tbsp maple syrup per cup"}
+cornstarch:
+  - {sub: ap_flour, ratio: 2.0, note: "twice the amount to thicken"}
+mayonnaise:
+  - {sub: vegan_mayo, ratio: 1.0, note: "egg-free"}
+  - {sub: greek_yogurt, ratio: 1.0, note: "lighter, tangier"}
+cannellini_beans:
+  - {sub: chickpeas, ratio: 1.0, note: "firmer"}
+  - {sub: kidney_beans, ratio: 1.0, note: "1:1"}
+black_beans:
+  - {sub: kidney_beans, ratio: 1.0, note: "1:1"}
+kidney_beans:
+  - {sub: black_beans, ratio: 1.0, note: "1:1"}
+chickpeas:
+  - {sub: cannellini_beans, ratio: 1.0, note: "softer"}
+lentils:
+  - {sub: quinoa, ratio: 1.0, note: "shorter cooking time"}
+diced_tomatoes:
+  - {sub: crushed_tomatoes, ratio: 1.0, note: "smoother texture"}
+  - {sub: roma_tomato, ratio: 1.0, note: "fresh, chopped"}
+crushed_tomatoes:
+  - {sub: diced_tomatoes, ratio: 1.0, note: "blend for smoother sauce"}
+  - {sub: tomato_sauce, ratio: 1.0, note: "thinner"}
+tomato_sauce:
+  - {sub: crushed_tomatoes, ratio: 1.0, note: "blend smooth"}
+coconut_milk:
+  - {sub: coconut_cream, ratio: 1.0, note: "thin with water"}
+  - {sub: heavy_cream, ratio: 1.0, note: "not dairy-free"}
+coconut_cream:
+  - {sub: coconut_milk, ratio: 1.0, note: "thinner"}
+baby_spinach:
+  - {sub: frozen_spinach, ratio: 1.0, note: "thaw and squeeze dry"}
+  - {sub: kale, ratio: 0.005, note: "one bunch per ~200 g"}
+kale:
+  - {sub: baby_spinach, ratio: 200.0, note: "about 200 g per bunch"}
+frozen_peas:
+  - {sub: green_beans, ratio: 1.0, note: "cut into short pieces"}
+frozen_corn:
+  - {sub: frozen_peas, ratio: 1.0, note: "1:1"}
+olive_oil:
+  - {sub: vegetable_oil, ratio: 1.0, note: "neutral flavor"}
+vegetable_oil:
+  - {sub: olive_oil, ratio: 1.0, note: "fruitier flavor"}
+sesame_oil:
+  - {sub: vegetable_oil, ratio: 1.0, note: "add toasted sesame seeds for flavor"}
+balsamic_vinegar:
+  - {sub: red_wine_vinegar, ratio: 1.0, note: "add a pinch of sugar"}
+red_wine_vinegar:
+  - {sub: apple_cider_vinegar, ratio: 1.0, note: "1:1"}
+  - {sub: balsamic_vinegar, ratio: 1.0, note: "sweeter"}
+apple_cider_vinegar:
+  - {sub: red_wine_vinegar, ratio: 1.0, note: "1:1"}
+russet_potato:
+  - {sub: sweet_potato, ratio: 1.0, note: "sweeter, softer"}
+sweet_potato:
+  - {sub: russet_potato, ratio: 1.0, note: "starchier"}
+romaine:
+  - {sub: baby_spinach, ratio: 150.0, note: "about 150 g per head"}
