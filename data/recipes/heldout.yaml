@@ -1,0 +1,248 @@
+# Held-out hand-written recipes, labelled AFTER the parser was frozen and scored once.
+# Not used for development. Same gold format as handwritten.yaml.
+
+- id: ho01
+  text: |
+    Creamy Tuscan Chicken
+    Serves 4 hungry people
+
+    Ingredients
+    4 boneless, skinless chicken breasts (about 2 lbs total)
+    Salt
+    Black pepper
+    2 Tbsp + 1 tsp olive oil
+    4 cloves garlic, finely minced
+    1 cup chicken stock
+    1 cup heavy whipping cream
+    1/2 cup freshly grated parmesan cheese
+    2 cups baby spinach, roughly chopped
+    1/2 cup sun-dried tomatoes in oil, sliced
+
+    Instructions
+    Season chicken, sear 5 minutes per side, then make the sauce.
+  gold:
+    - [chicken_breast, 4, null, null]
+    - [salt, null, null, null]
+    - [black_pepper, null, null, null]
+    - [olive_oil, 2, tbsp, null]
+    - [garlic, 4, clove, null]
+    - [chicken_broth, 1, cup, null]
+    - [heavy_cream, 1, cup, null]
+    - [parmesan, 0.5, cup, null]
+    - [baby_spinach, 2, cup, null]
+    - [null, 0.5, cup, null]
+
+- id: ho02
+  text: |
+    no-bake cheesecake bars
+    makes 16 squares
+
+    CRUST
+    1 1/2 cups graham cracker crumbs
+    6 tablespoons butter, melted
+    FILLING
+    2 (8-ounce) blocks cream cheese, at room temp
+    1/2 cup powdered sugar
+    1 tsp pure vanilla extract
+    1 cup heavy cream, whipped to stiff peaks
+    fresh strawberries for topping
+  gold:
+    - [graham_crackers, 1.5, cup, null]
+    - [butter, 6, tbsp, null]
+    - [cream_cheese, 2, block, 8 oz]
+    - [powdered_sugar, 0.5, cup, null]
+    - [vanilla_extract, 1, tsp, null]
+    - [heavy_cream, 1, cup, null]
+    - [strawberries, null, null, null]
+
+- id: ho03
+  text: |
+    Need groceries for burrito bowls tonight: 2 cups of rice, a can of black beans,
+    1 lb chicken thighs, 1 cup frozen corn, 2 avocados and a jar of salsa. Store S01 please.
+  gold:
+    - [white_rice, 2, cup, null]
+    - [black_beans, 1, can, null]
+    - [chicken_thighs, 1, lb, null]
+    - [frozen_corn, 1, cup, null]
+    - [avocado, 2, null, null]
+    - [salsa, 1, jar, null]
+
+- id: ho04
+  text: |
+    Minestrone (vegan) — Yield: 8 cups
+
+    Ingredients:
+    ¼ cup extra virgin olive oil
+    1 medium yellow onion, diced
+    2 medium carrots, peeled and diced
+    2 celery stalks, diced
+    3 garlic cloves, pressed or minced
+    1 (28-ounce) can diced tomatoes, with their juices
+    4 cups vegetable broth
+    2 cups water
+    1 can (15 ounces) cannellini beans, rinsed and drained
+    1 cup whole grain pasta (elbows or small shells)
+    2 cups chopped fresh kale
+    1/2 teaspoon dried oregano
+    1/4 teaspoon red pepper flakes
+    Freshly ground black pepper, to taste
+  gold:
+    - [olive_oil, 0.25, cup, null]
+    - [yellow_onion, 1, medium, null]
+    - [carrot, 2, medium, null]
+    - [celery, 2, stalk, null]
+    - [garlic, 3, clove, null]
+    - [diced_tomatoes, 1, can, 28 oz]
+    - [vegetable_broth, 4, cup, null]
+    - [null, 2, cup, null]
+    - [cannellini_beans, 1, can, 15 oz]
+    - [elbow_macaroni, 1, cup, null]
+    - [kale, 2, cup, null]
+    - [oregano, 0.5, tsp, null]
+    - [red_pepper_flakes, 0.25, tsp, null]
+    - [black_pepper, null, null, null]
+
+- id: ho05
+  text: |
+    Mom's meatloaf
+
+    * 2 lb ground beef (80/20)
+    * 1 cup panko
+    * 2/3 cup whole milk
+    * 2 eggs, lightly beaten
+    * 1 small onion, grated
+    * 1 tbsp Worcestershire
+    * 1 1/2 tsp kosher salt
+    * 1/2 tsp black pepper
+    * glaze: 1/2 cup ketchup + 2 tbsp brown sugar
+  gold:
+    - [ground_beef, 2, lb, null]
+    - [panko, 1, cup, null]
+    - [whole_milk, 0.6667, cup, null]
+    - [eggs, 2, null, null]
+    - [yellow_onion, 1, small, null]
+    - [worcestershire, 1, tbsp, null]
+    - [salt, 1.5, tsp, null]
+    - [black_pepper, 0.5, tsp, null]
+    - [ketchup, 0.5, cup, null]
+    - [brown_sugar, 2, tbsp, null]
+
+- id: ho06
+  text: |
+    SALMON RICE BOWLS (2 servings)
+    INGREDIENTS
+    2 skin-on salmon fillets (6 oz each)
+    3 tbsp. reduced-sodium soy sauce
+    1 tbsp honey
+    1 tsp sesame oil
+    1 cup uncooked jasmine rice
+    1 English cucumber, thinly sliced
+    1 ripe avocado
+    2 green onions, sliced
+    1 tsp toasted sesame seeds
+    METHOD
+    Marinate the salmon 15 minutes.
+  gold:
+    - [salmon, 2, fillet, null]
+    - [soy_sauce, 3, tbsp, null]
+    - [honey, 1, tbsp, null]
+    - [sesame_oil, 1, tsp, null]
+    - [white_rice, 1, cup, null]
+    - [cucumber, 1, null, null]
+    - [avocado, 1, null, null]
+    - [green_onion, 2, null, null]
+    - [sesame_seeds, 1, tsp, null]
+
+- id: ho07
+  text: |
+    Pumpkin Bread
+    Prep: 15 min · Bake: 60 min · 1 loaf (12 slices)
+
+    • 1 ¾ cups (220 g) all-purpose flour
+    • 1 tsp baking soda
+    • ½ tsp salt
+    • 1 tsp ground cinnamon
+    • ¼ tsp ground nutmeg
+    • 1 cup (200 g) sugar
+    • ½ cup (120 ml) canola oil
+    • 2 large eggs
+    • 1 ¾ cups pumpkin puree (one 15-oz can)
+    • ½ cup chopped walnuts (optional)
+  gold:
+    - [ap_flour, 1.75, cup, null]
+    - [baking_soda, 1, tsp, null]
+    - [salt, 0.5, tsp, null]
+    - [cinnamon, 1, tsp, null]
+    - [nutmeg, 0.25, tsp, null]
+    - [sugar, 1, cup, null]
+    - [vegetable_oil, 0.5, cup, null]
+    - [eggs, 2, large, null]
+    - [pumpkin_puree, 1.75, cup, null]
+    - [walnuts, 0.5, cup, null]
+
+- id: ho08
+  text: |
+    Garlic Roasted Potatoes
+
+    3 lbs baby gold potatoes, halved
+    3 tablespoons olive oil
+    6 cloves garlic, smashed
+    2 sprigs rosemary
+    1 teaspoon flaky salt
+    a few grinds of black pepper
+    Parmesan for serving (optional)
+
+    Toss everything and roast at 425°F for 35-40 minutes.
+  gold:
+    - [russet_potato, 3, lb, null]
+    - [olive_oil, 3, tbsp, null]
+    - [garlic, 6, clove, null]
+    - [rosemary, 2, sprig, null]
+    - [salt, 1, tsp, null]
+    - [black_pepper, null, null, null]
+    - [parmesan, null, null, null]
+
+- id: ho09
+  text: |
+    Peanut Noodles
+    Ingredients
+    - 8 oz spaghetti
+    - 1/3 cup creamy peanut butter
+    - 3 Tbsp soy sauce
+    - 2 Tbsp rice vinegar
+    - 1 Tbsp maple syrup or honey
+    - 1 tsp sesame oil
+    - 1 clove garlic, grated
+    - 1 tsp grated fresh ginger
+    - Hot water as needed
+    - Garnish: sliced scallions, chopped peanuts, lime wedges
+  gold:
+    - [spaghetti, 8, oz, null]
+    - [peanut_butter, 0.3333, cup, null]
+    - [soy_sauce, 3, tbsp, null]
+    - [null, 2, tbsp, null]
+    - [maple_syrup, 1, tbsp, null]
+    - [sesame_oil, 1, tsp, null]
+    - [garlic, 1, clove, null]
+    - [ginger, 1, tsp, null]
+    - [green_onion, null, null, null]
+    - [lime, null, null, null]
+
+- id: ho10
+  text: |
+    Simple Pesto (about 1 cup)
+    2 packed cups fresh basil leaves
+    1/3 cup pine nuts
+    2 garlic cloves
+    1/2 cup finely grated Parmigiano-Reggiano
+    1/2 cup extra-virgin olive oil
+    1/2 lemon, juiced
+    Pinch of kosher salt
+  gold:
+    - [basil, 2, cup, null]
+    - [pine_nuts, 0.3333, cup, null]
+    - [garlic, 2, clove, null]
+    - [parmesan, 0.5, cup, null]
+    - [olive_oil, 0.5, cup, null]
+    - [lemon, 0.5, null, null]
+    - [salt, 1, pinch, null]

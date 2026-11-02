@@ -1,0 +1,262 @@
+# Ten hand-written recipe texts with hand-assigned gold labels (parser benchmark).
+# Written independently of the template renderer to include forms it never produces.
+# gold item: [kb_key, quantity, unit, package_hint]   (quantity = upper bound of ranges)
+# kb_key null = a real ingredient line for an item the catalog does not stock.
+
+- id: hw01
+  text: |
+    Grandma's Sunday Sauce (feeds 8, with leftovers!)
+
+    You'll need:
+    2 tbsp good olive oil
+    1 lb Italian sausage, removed from casings
+    1 big yellow onion, chopped fine
+    6 garlic cloves, smashed
+    2 x 28oz cans crushed tomatoes
+    1 6-oz can tomato paste
+    a handful of fresh basil leaves
+    1 tsp sugar (trust me)
+    salt & pepper
+
+    Brown the sausage in 2 tbsp of the oil, then add everything else and simmer 3 hours.
+  gold:
+    - [olive_oil, 2, tbsp, null]
+    - [italian_sausage, 1, lb, null]
+    - [yellow_onion, 1, null, null]
+    - [garlic, 6, clove, null]
+    - [crushed_tomatoes, 2, can, 28 oz]
+    - [tomato_paste, 1, can, 6 oz]
+    - [basil, 1, handful, null]
+    - [sugar, 1, tsp, null]
+    - [salt, null, null, null]
+    - [black_pepper, null, null, null]
+
+- id: hw02
+  text: |
+    QUICK WEEKNIGHT TACOS
+    Makes 4 servings
+
+    Ingredients
+    1 lb. lean ground turkey
+    1 packet taco seasoning (optional)
+    2 tsp chili powder
+    1 tsp ground cumin
+    8 small flour tortillas
+    1 c shredded cheddar
+    1 cup salsa
+    2 limes, cut into wedges
+    1/4 cup chopped cilantro
+
+    Method
+    1. Cook turkey 8-10 min.
+    2. Serve with toppings.
+  gold:
+    - [ground_turkey, 1, lb, null]
+    - [null, 1, packet, null]
+    - [chili_powder, 2, tsp, null]
+    - [cumin, 1, tsp, null]
+    - [flour_tortillas, 8, small, null]
+    - [cheddar, 1, cup, null]
+    - [salsa, 1, cup, null]
+    - [lime, 2, null, null]
+    - [cilantro, 0.25, cup, null]
+
+- id: hw03
+  text: |
+    Overnight oats for two
+
+    - 1 cup old fashioned oats
+    - 1 cup almond milk (or any milk)
+    - 1/2 cup plain greek yogurt
+    - 2 Tbsp. maple syrup
+    - 1/4 tsp cinnamon
+    - pinch of salt
+    - 1 cup frozen mixed berries
+
+    Stir it all together in a jar and refrigerate overnight.
+  gold:
+    - [rolled_oats, 1, cup, null]
+    - [almond_milk, 1, cup, null]
+    - [greek_yogurt, 0.5, cup, null]
+    - [maple_syrup, 2, tbsp, null]
+    - [cinnamon, 0.25, tsp, null]
+    - [salt, 1, pinch, null]
+    - [frozen_berries, 1, cup, null]
+
+- id: hw04
+  text: |
+    Thai-ish Green Curry
+    Serves: 4
+    INGREDIENTS
+    1 tablespoon vegetable oil
+    1 (13.5-ounce) can full-fat coconut milk
+    1 1/2 pounds boneless skinless chicken thighs, cut in bite-size pieces
+    1 red bell pepper, sliced
+    2 cups green beans, trimmed
+    1 tablespoon fish sauce
+    1 teaspoon brown sugar
+    Juice of 1 lime
+    Fresh basil, to serve
+    Cooked jasmine rice, for serving (about 4 cups)
+    DIRECTIONS
+    Heat the oil and fry 3 tablespoons curry paste for 1 minute.
+  gold:
+    - [vegetable_oil, 1, tbsp, null]
+    - [coconut_milk, 1, can, 13.5 oz]
+    - [chicken_thighs, 1.5, lb, null]
+    - [bell_pepper, 1, null, null]
+    - [green_beans, 2, cup, null]
+    - [fish_sauce, 1, tbsp, null]
+    - [brown_sugar, 1, tsp, null]
+    - [lime, 1, null, null]
+    - [basil, null, null, null]
+    - [white_rice, 4, cup, null]
+
+- id: hw05
+  text: |
+    Brown Butter Chocolate Chip Cookies
+
+    For the dough:
+    • 1 cup (2 sticks) unsalted butter
+    • 1 ¼ cups packed dark brown sugar
+    • ½ cup granulated sugar
+    • 2 large eggs + 1 yolk
+    • 1 tbsp vanilla
+    • 2 ¾ cups all purpose flour
+    • 1 tsp baking soda
+    • 1 tsp kosher salt
+    For finishing:
+    • 12 oz semisweet chocolate chips
+    • flaky sea salt
+  gold:
+    - [butter, 1, cup, null]
+    - [brown_sugar, 1.25, cup, null]
+    - [sugar, 0.5, cup, null]
+    - [eggs, 2, large, null]
+    - [vanilla_extract, 1, tbsp, null]
+    - [ap_flour, 2.75, cup, null]
+    - [baking_soda, 1, tsp, null]
+    - [salt, 1, tsp, null]
+    - [chocolate_chips, 12, oz, null]
+    - [salt, null, null, null]
+
+- id: hw06
+  text: |
+    can you get stuff for a simple greek salad? 2 cucumbers, 1 pint cherry tomatoes,
+    half a red onion, 200g feta, a jar of kalamata olives and some dried oregano. thx
+  gold:
+    - [cucumber, 2, null, null]
+    - [cherry_tomatoes, 1, pint, null]
+    - [red_onion, 0.5, null, null]
+    - [feta, 200, g, null]
+    - [null, 1, jar, null]
+    - [oregano, null, null, null]
+
+- id: hw07
+  text: |
+    Lentil Shepherd's Pie
+
+    FILLING
+    2 tbsp olive oil
+    1 onion, diced
+    2 carrots, diced
+    2 celery ribs, diced
+    3 cloves garlic
+    1 cup brown or green lentils, rinsed
+    2 tbsp tomato paste
+    3 cups vegetable stock
+    1 cup frozen peas
+    2 sprigs fresh thyme
+
+    TOPPING
+    2 1/2 lbs russet potatoes
+    4 tbsp vegan butter
+    1/2 cup unsweetened almond milk
+    salt and pepper, to taste
+  gold:
+    - [olive_oil, 2, tbsp, null]
+    - [yellow_onion, 1, null, null]
+    - [carrot, 2, null, null]
+    - [celery, 2, rib, null]
+    - [garlic, 3, clove, null]
+    - [lentils, 1, cup, null]
+    - [tomato_paste, 2, tbsp, null]
+    - [vegetable_broth, 3, cup, null]
+    - [frozen_peas, 1, cup, null]
+    - [thyme, 2, sprig, null]
+    - [russet_potato, 2.5, lb, null]
+    - [vegan_butter, 4, tbsp, null]
+    - [almond_milk, 0.5, cup, null]
+    - [salt, null, null, null]
+    - [black_pepper, null, null, null]
+
+- id: hw08
+  text: |
+    Jump to Recipe · Print Recipe
+    These muffins are the BEST. I've baked them 50+ times. Preheat to 400F.
+    Ingredients
+    ▢ 2 cups (250g) all-purpose flour
+    ▢ ¾ cup (150g) sugar
+    ▢ 2 tsp baking powder
+    ▢ ½ tsp salt
+    ▢ ⅓ cup (80ml) vegetable oil
+    ▢ 1 egg
+    ▢ ⅔ cup milk
+    ▢ 1 ½ cups fresh blueberries
+    Instructions
+    ▢ Whisk dry ingredients. Add 1 egg and the oil.
+  gold:
+    - [ap_flour, 2, cup, null]
+    - [sugar, 0.75, cup, null]
+    - [baking_powder, 2, tsp, null]
+    - [salt, 0.5, tsp, null]
+    - [vegetable_oil, 0.3333, cup, null]
+    - [eggs, 1, null, null]
+    - [whole_milk, 0.6667, cup, null]
+    - [blueberries, 1.5, cup, null]
+
+- id: hw09
+  text: |
+    Garlic Butter Shrimp Pasta | 30 minutes | 4 servings
+    8 oz linguine or spaghetti
+    1 lb large shrimp, peeled & deveined
+    4 Tbsp butter, divided
+    5-6 cloves garlic, minced
+    1/4 tsp red pepper flakes
+    1/2 cup low-sodium chicken broth
+    1/4 cup heavy cream
+    1/3 cup grated Parmesan
+    2 tbsp chopped parsley
+    lemon wedges, for serving
+  gold:
+    - [spaghetti, 8, oz, null]
+    - [shrimp, 1, lb, null]
+    - [butter, 4, tbsp, null]
+    - [garlic, 6, clove, null]
+    - [red_pepper_flakes, 0.25, tsp, null]
+    - [chicken_broth, 0.5, cup, null]
+    - [heavy_cream, 0.25, cup, null]
+    - [parmesan, 0.3333, cup, null]
+    - [parsley, 2, tbsp, null]
+    - [lemon, null, null, null]
+
+- id: hw10
+  text: |
+    Breakfast Burrito Bar (makes 6)
+    INGREDIENTS:
+    1 dozen eggs
+    1/2 lb thick cut bacon
+    1 (16 oz) bag frozen hash browns
+    6 burrito-size flour tortillas
+    1 1/2 cups shredded mozzarella
+    1 ripe avocado
+    hot sauce
+    NOTES: you can swap the bacon for 8 oz sausage.
+  gold:
+    - [eggs, 1, dozen, null]
+    - [bacon, 0.5, lb, null]
+    - [null, 1, bag, 16 oz]
+    - [flour_tortillas, 6, null, null]
+    - [mozzarella, 1.5, cup, null]
+    - [avocado, 1, null, null]
+    - [hot_sauce, null, null, null]

@@ -1,0 +1,679 @@
+# Dish templates for synthetic recipe generation (parser benchmark + eval dataset).
+#
+# Each item: [kb_key, quantity, unit, preparation, {extras}]
+#   quantity  null = "to taste" / unquantified
+#   unit      canonical unit (see units.py) or null for a bare count
+#   extras    hint: package size for containers ("14.5 oz"), opt: true for optional items
+# `sections` without a title are rendered under the main "Ingredients" header.
+
+- name: Weeknight Beef Chili
+  servings: 6
+  sections:
+    - items:
+        - [ground_beef, 1.5, lb, null]
+        - [yellow_onion, 1, large, diced]
+        - [garlic, 4, clove, minced]
+        - [bell_pepper, 1, medium, chopped]
+        - [diced_tomatoes, 2, can, null, {hint: 14.5 oz}]
+        - [kidney_beans, 1, can, drained and rinsed, {hint: 15 oz}]
+        - [black_beans, 1, can, drained and rinsed, {hint: 15 oz}]
+        - [tomato_paste, 2, tbsp, null]
+        - [chili_powder, 2, tbsp, null]
+        - [cumin, 1, tbsp, null]
+        - [oregano, 1, tsp, null]
+        - [olive_oil, 1, tbsp, null]
+        - [salt, null, null, to taste]
+    - title: For serving
+      items:
+        - [cheddar, 1, cup, shredded]
+        - [sour_cream, 0.5, cup, null, {opt: true}]
+
+- name: Classic Spaghetti Bolognese
+  servings: 4
+  sections:
+    - items:
+        - [spaghetti, 1, lb, null]
+        - [ground_beef, 1, lb, null]
+        - [yellow_onion, 1, medium, finely chopped]
+        - [carrot, 1, medium, finely chopped]
+        - [celery, 1, stalk, finely chopped]
+        - [garlic, 3, clove, minced]
+        - [crushed_tomatoes, 1, can, null, {hint: 28 oz}]
+        - [tomato_paste, 2, tbsp, null]
+        - [whole_milk, 0.5, cup, null]
+        - [olive_oil, 2, tbsp, null]
+        - [parmesan, 0.5, cup, grated]
+        - [salt, null, null, to taste]
+        - [black_pepper, null, null, to taste]
+
+- name: Ginger Chicken Stir-Fry
+  servings: 4
+  sections:
+    - items:
+        - [chicken_breast, 1.5, lb, cut into strips]
+        - [broccoli, 3, cup, florets]
+        - [bell_pepper, 1, large, sliced]
+        - [vegetable_oil, 2, tbsp, null]
+        - [white_rice, 2, cup, uncooked]
+    - title: For the sauce
+      items:
+        - [soy_sauce, 0.25, cup, null]
+        - [honey, 2, tbsp, null]
+        - [cornstarch, 1, tbsp, null]
+        - [garlic, 3, clove, minced]
+        - [ginger, 1, tbsp, grated]
+        - [sesame_oil, 1, tsp, null]
+    - title: For garnish
+      items:
+        - [green_onion, 3, stalk, sliced]
+        - [sesame_seeds, 1, tsp, null, {opt: true}]
+
+- name: Chewy Chocolate Chip Cookies
+  servings: 24
+  sections:
+    - items:
+        - [ap_flour, 2.25, cup, null]
+        - [baking_soda, 1, tsp, null]
+        - [salt, 1, tsp, null]
+        - [butter, 2, stick, softened]
+        - [sugar, 0.75, cup, null]
+        - [brown_sugar, 0.75, cup, packed]
+        - [eggs, 2, large, room temperature]
+        - [vanilla_extract, 2, tsp, null]
+        - [chocolate_chips, 2, cup, null]
+
+- name: Creamy Tomato Basil Soup
+  servings: 4
+  sections:
+    - items:
+        - [olive_oil, 2, tbsp, null]
+        - [yellow_onion, 1, medium, chopped]
+        - [garlic, 3, clove, minced]
+        - [crushed_tomatoes, 1, can, null, {hint: 28 oz}]
+        - [vegetable_broth, 2, cup, null]
+        - [heavy_cream, 0.5, cup, null]
+        - [basil, 0.25, cup, chopped]
+        - [sugar, 1, tsp, null]
+        - [salt, null, null, to taste]
+        - [black_pepper, null, null, to taste]
+
+- name: Smoky Black Bean Tacos
+  servings: 4
+  sections:
+    - items:
+        - [black_beans, 2, can, drained, {hint: 15 oz}]
+        - [corn_tortillas, 8, null, warmed]
+        - [cumin, 1, tsp, null]
+        - [chili_powder, 1, tsp, null]
+        - [salsa, 0.5, cup, null]
+    - title: Toppings
+      items:
+        - [red_onion, 0.5, cup, finely diced]
+        - [avocado, 1, null, sliced]
+        - [lime, 1, null, cut into wedges]
+        - [cilantro, 0.25, cup, chopped]
+        - [feta, 0.5, cup, crumbled]
+
+- name: Lemon Garlic Butter Salmon
+  servings: 4
+  sections:
+    - items:
+        - [salmon, 4, fillet, null]
+        - [olive_oil, 1, tbsp, null]
+        - [butter, 3, tbsp, null]
+        - [garlic, 3, clove, minced]
+        - [lemon, 1, null, juiced]
+        - [parsley, 2, tbsp, chopped]
+        - [salt, null, null, to taste]
+        - [black_pepper, null, null, to taste]
+
+- name: Easy Banana Bread
+  servings: 8
+  sections:
+    - items:
+        - [banana, 3, null, "very ripe, mashed"]
+        - [butter, 0.33, cup, melted]
+        - [sugar, 0.75, cup, null]
+        - [eggs, 1, large, beaten]
+        - [vanilla_extract, 1, tsp, null]
+        - [baking_soda, 1, tsp, null]
+        - [salt, 1, pinch, null]
+        - [ap_flour, 1.5, cup, null]
+        - [walnuts, 0.5, cup, chopped, {opt: true}]
+
+- name: Homestyle Chicken Noodle Soup
+  servings: 6
+  sections:
+    - items:
+        - [chicken_breast, 1, lb, null]
+        - [carrot, 2, medium, sliced]
+        - [celery, 2, stalk, sliced]
+        - [yellow_onion, 1, medium, diced]
+        - [garlic, 2, clove, minced]
+        - [chicken_broth, 8, cup, null]
+        - [egg_noodles, 3, cup, null]
+        - [thyme, 1, tsp, chopped]
+        - [bay_leaves, 2, null, null]
+        - [parsley, 2, tbsp, chopped]
+        - [salt, null, null, to taste]
+        - [black_pepper, null, null, to taste]
+
+- name: Baked Mac and Cheese
+  servings: 6
+  sections:
+    - items:
+        - [elbow_macaroni, 1, lb, null]
+        - [butter, 4, tbsp, null]
+        - [ap_flour, 0.25, cup, null]
+        - [whole_milk, 3, cup, warmed]
+        - [cheddar, 3, cup, shredded]
+        - [parmesan, 0.5, cup, grated]
+        - [dijon_mustard, 1, tsp, null]
+        - [salt, 1, tsp, null]
+    - title: For the topping
+      items:
+        - [panko, 0.5, cup, null]
+        - [butter, 2, tbsp, melted]
+        - [parmesan, 2, tbsp, grated]
+
+- name: Chickpea Coconut Curry
+  servings: 4
+  sections:
+    - items:
+        - [vegetable_oil, 2, tbsp, null]
+        - [yellow_onion, 1, large, diced]
+        - [garlic, 3, clove, minced]
+        - [ginger, 1, tbsp, grated]
+        - [cumin, 2, tsp, null]
+        - [chili_powder, 1, tsp, null]
+        - [diced_tomatoes, 1, can, null, {hint: 14.5 oz}]
+        - [coconut_milk, 1, can, null, {hint: 13.5 oz}]
+        - [chickpeas, 1, can, drained, {hint: 15 oz}]
+        - [sweet_potato, 1, large, cubed]
+        - [baby_spinach, 4, cup, null]
+        - [white_rice, 1.5, cup, for serving]
+        - [cilantro, 2, tbsp, chopped, {opt: true}]
+
+- name: Village Greek Salad
+  servings: 4
+  sections:
+    - items:
+        - [romaine, 1, head, chopped]
+        - [cucumber, 1, large, sliced]
+        - [roma_tomato, 4, medium, cut into wedges]
+        - [red_onion, 0.5, null, thinly sliced]
+        - [feta, 0.5, cup, crumbled]
+    - title: For the dressing
+      items:
+        - [olive_oil, 0.25, cup, null]
+        - [red_wine_vinegar, 2, tbsp, null]
+        - [oregano, 1, tsp, null]
+        - [salt, null, null, to taste]
+
+- name: Fluffy Buttermilk Pancakes
+  servings: 4
+  sections:
+    - items:
+        - [ap_flour, 1.5, cup, null]
+        - [sugar, 2, tbsp, null]
+        - [baking_powder, 2, tsp, null]
+        - [baking_soda, 0.5, tsp, null]
+        - [salt, 0.5, tsp, null]
+        - [buttermilk, 1.25, cup, null]
+        - [eggs, 1, large, null]
+        - [butter, 3, tbsp, melted]
+        - [maple_syrup, 0.5, cup, for serving]
+
+- name: Chunky Guacamole
+  servings: 6
+  sections:
+    - items:
+        - [avocado, 3, null, ripe]
+        - [lime, 1, null, juiced]
+        - [red_onion, 0.25, cup, minced]
+        - [jalapeno, 1, null, seeded and minced]
+        - [cilantro, 2, tbsp, chopped]
+        - [garlic, 1, clove, minced]
+        - [salt, 0.5, tsp, null]
+        - [tortilla_chips, 1, bag, for serving, {hint: 10 oz}]
+
+- name: Garlic Shrimp Scampi
+  servings: 4
+  sections:
+    - items:
+        - [shrimp, 1, lb, peeled and deveined]
+        - [spaghetti, 12, oz, null]
+        - [butter, 4, tbsp, null]
+        - [olive_oil, 2, tbsp, null]
+        - [garlic, 5, clove, minced]
+        - [red_pepper_flakes, 0.25, tsp, null]
+        - [chicken_broth, 0.5, cup, null]
+        - [lemon, 1, null, juiced]
+        - [parsley, 0.25, cup, chopped]
+
+- name: Slow-Simmered Beef Stew
+  servings: 6
+  sections:
+    - items:
+        - [beef_chuck, 2, lb, cut into 1-inch cubes]
+        - [ap_flour, 3, tbsp, null]
+        - [vegetable_oil, 2, tbsp, null]
+        - [yellow_onion, 1, large, chopped]
+        - [garlic, 3, clove, minced]
+        - [tomato_paste, 2, tbsp, null]
+        - [beef_broth, 4, cup, null]
+        - [worcestershire, 1, tbsp, null]
+        - [russet_potato, 1.5, lb, cubed]
+        - [carrot, 3, medium, sliced]
+        - [celery, 2, stalk, sliced]
+        - [thyme, 2, sprig, null]
+        - [bay_leaves, 2, null, null]
+        - [frozen_peas, 1, cup, null]
+
+- name: Blueberry Overnight Oats
+  servings: 2
+  sections:
+    - items:
+        - [rolled_oats, 1, cup, null]
+        - [whole_milk, 1, cup, null]
+        - [greek_yogurt, 0.5, cup, null]
+        - [maple_syrup, 2, tbsp, null]
+        - [cinnamon, 0.25, tsp, null]
+        - [blueberries, 0.5, cup, null]
+        - [almonds, 2, tbsp, sliced]
+
+- name: Caprese Pasta Salad
+  servings: 6
+  sections:
+    - items:
+        - [penne, 1, lb, null]
+        - [cherry_tomatoes, 2, cup, halved]
+        - [mozzarella, 8, oz, null]
+        - [basil, 0.5, cup, torn]
+    - title: For the vinaigrette
+      items:
+        - [olive_oil, 0.33, cup, null]
+        - [balsamic_vinegar, 2, tbsp, null]
+        - [garlic, 1, clove, minced]
+        - [salt, null, null, to taste]
+        - [black_pepper, null, null, to taste]
+
+- name: Juicy Turkey Burgers
+  servings: 4
+  sections:
+    - items:
+        - [ground_turkey, 1, lb, null]
+        - [panko, 0.33, cup, null]
+        - [eggs, 1, large, null]
+        - [garlic_powder, 1, tsp, null]
+        - [worcestershire, 1, tbsp, null]
+        - [hamburger_buns, 4, null, toasted]
+        - [roma_tomato, 1, null, sliced]
+        - [red_onion, 0.5, null, sliced]
+        - [mayonnaise, 2, tbsp, null]
+
+- name: Hearty Lentil Soup
+  servings: 6
+  sections:
+    - items:
+        - [olive_oil, 2, tbsp, null]
+        - [yellow_onion, 1, medium, diced]
+        - [carrot, 2, medium, diced]
+        - [celery, 2, stalk, diced]
+        - [garlic, 3, clove, minced]
+        - [lentils, 1.5, cup, rinsed]
+        - [diced_tomatoes, 1, can, null, {hint: 14.5 oz}]
+        - [vegetable_broth, 6, cup, null]
+        - [cumin, 1, tsp, null]
+        - [paprika, 1, tsp, null]
+        - [baby_spinach, 2, cup, null]
+        - [lemon, 1, null, juiced]
+
+- name: Sizzling Chicken Fajitas
+  servings: 4
+  sections:
+    - items:
+        - [chicken_breast, 1.5, lb, sliced]
+        - [bell_pepper, 2, null, sliced]
+        - [yellow_onion, 1, large, sliced]
+        - [vegetable_oil, 2, tbsp, null]
+        - [flour_tortillas, 8, null, warmed]
+    - title: For the seasoning
+      items:
+        - [chili_powder, 2, tsp, null]
+        - [cumin, 1, tsp, null]
+        - [paprika, 1, tsp, null]
+        - [garlic_powder, 0.5, tsp, null]
+        - [lime, 1, null, juiced]
+    - title: To serve
+      items:
+        - [sour_cream, 0.5, cup, null]
+        - [salsa, 0.5, cup, null]
+        - [cilantro, 0.25, cup, chopped, {opt: true}]
+
+- name: Basil Pesto Spaghetti
+  servings: 4
+  sections:
+    - items:
+        - [spaghetti, 1, lb, null]
+        - [cherry_tomatoes, 1, cup, halved]
+    - title: For the pesto
+      items:
+        - [basil, 2, cup, packed]
+        - [pine_nuts, 0.33, cup, toasted]
+        - [parmesan, 0.5, cup, grated]
+        - [garlic, 2, clove, null]
+        - [olive_oil, 0.5, cup, null]
+        - [lemon, 0.5, null, juiced]
+        - [salt, null, null, to taste]
+
+- name: Bacon Breakfast Burritos
+  servings: 4
+  sections:
+    - items:
+        - [bacon, 6, slice, null]
+        - [eggs, 8, large, null]
+        - [butter, 1, tbsp, null]
+        - [flour_tortillas, 4, null, large]
+        - [cheddar, 1, cup, shredded]
+        - [salsa, 0.5, cup, null]
+        - [avocado, 1, null, diced]
+        - [green_onion, 2, stalk, sliced]
+
+- name: Sheet Pan Roasted Vegetables
+  servings: 4
+  sections:
+    - items:
+        - [broccoli, 1, head, cut into florets]
+        - [carrot, 3, medium, sliced]
+        - [zucchini, 2, medium, sliced]
+        - [red_onion, 1, null, cut into wedges]
+        - [olive_oil, 3, tbsp, null]
+        - [garlic_powder, 1, tsp, null]
+        - [italian_seasoning, 1, tsp, null]
+        - [salt, null, null, to taste]
+        - [black_pepper, null, null, to taste]
+        - [parmesan, 2, tbsp, grated, {opt: true}]
+
+- name: Better-Than-Takeout Fried Rice
+  servings: 4
+  sections:
+    - items:
+        - [white_rice, 1.5, cup, uncooked]
+        - [vegetable_oil, 2, tbsp, null]
+        - [eggs, 2, large, beaten]
+        - [frozen_peas, 1, cup, null]
+        - [carrot, 1, medium, diced]
+        - [garlic, 2, clove, minced]
+        - [soy_sauce, 3, tbsp, null]
+        - [sesame_oil, 1, tsp, null]
+        - [green_onion, 3, stalk, sliced]
+
+- name: Mushroom Stroganoff
+  servings: 4
+  sections:
+    - items:
+        - [egg_noodles, 12, oz, null]
+        - [butter, 2, tbsp, null]
+        - [mushrooms, 1, lb, sliced]
+        - [yellow_onion, 1, medium, diced]
+        - [garlic, 2, clove, minced]
+        - [ap_flour, 2, tbsp, null]
+        - [beef_broth, 1.5, cup, null]
+        - [worcestershire, 1, tsp, null]
+        - [paprika, 1, tsp, null]
+        - [sour_cream, 0.75, cup, null]
+        - [parsley, 2, tbsp, chopped]
+
+- name: Cheesy Baked Ziti
+  servings: 8
+  sections:
+    - items:
+        - [penne, 1, lb, null]
+        - [italian_sausage, 1, lb, casings removed]
+        - [yellow_onion, 1, medium, diced]
+        - [garlic, 3, clove, minced]
+        - [olive_oil, 1, tbsp, null]
+        - [crushed_tomatoes, 1, can, null, {hint: 28 oz}]
+        - [tomato_sauce, 1, can, null, {hint: 15 oz}]
+        - [italian_seasoning, 2, tsp, null]
+        - [mozzarella, 2, cup, shredded]
+        - [parmesan, 0.5, cup, grated]
+        - [basil, 0.25, cup, torn, {opt: true}]
+
+- name: Silky Lemon Hummus
+  servings: 6
+  sections:
+    - items:
+        - [chickpeas, 1, can, drained, {hint: 15 oz}]
+        - [lemon, 1, null, juiced]
+        - [garlic, 1, clove, null]
+        - [sesame_seeds, 2, tbsp, toasted]
+        - [olive_oil, 3, tbsp, null]
+        - [cumin, 0.5, tsp, null]
+        - [salt, 0.5, tsp, null]
+        - [paprika, 1, pinch, for garnish]
+
+- name: Baja Fish Tacos
+  servings: 4
+  sections:
+    - items:
+        - [cod, 1, lb, null]
+        - [chili_powder, 1, tsp, null]
+        - [cumin, 0.5, tsp, null]
+        - [vegetable_oil, 1, tbsp, null]
+        - [corn_tortillas, 8, null, null]
+        - [avocado, 1, null, sliced]
+    - title: For the slaw
+      items:
+        - [cabbage, 2, cup, shredded]
+        - [cilantro, 0.25, cup, chopped]
+        - [lime, 1, null, juiced]
+    - title: For the crema
+      items:
+        - [sour_cream, 0.33, cup, null]
+        - [mayonnaise, 2, tbsp, null]
+        - [lime, 1, null, juiced]
+        - [hot_sauce, 1, tsp, null]
+
+- name: Cinnamon Apple Crisp
+  servings: 6
+  sections:
+    - title: For the filling
+      items:
+        - [apple, 6, medium, peeled and sliced]
+        - [brown_sugar, 0.25, cup, null]
+        - [cinnamon, 1, tsp, null]
+        - [lemon, 1, tbsp, juice]
+    - title: For the topping
+      items:
+        - [rolled_oats, 1, cup, null]
+        - [ap_flour, 0.75, cup, null]
+        - [brown_sugar, 0.5, cup, packed]
+        - [butter, 0.5, cup, cold and cubed]
+        - [nutmeg, 0.25, tsp, null]
+        - [salt, 1, pinch, null]
+
+- name: Chicken Caesar Salad
+  servings: 4
+  sections:
+    - items:
+        - [chicken_breast, 1, lb, null]
+        - [romaine, 2, head, chopped]
+        - [parmesan, 0.5, cup, shaved]
+    - title: For the croutons
+      items:
+        - [sandwich_bread, 4, slice, cubed]
+        - [olive_oil, 2, tbsp, null]
+        - [garlic_powder, 0.5, tsp, null]
+    - title: For the dressing
+      items:
+        - [mayonnaise, 0.33, cup, null]
+        - [lemon, 1, null, juiced]
+        - [garlic, 1, clove, grated]
+        - [dijon_mustard, 1, tsp, null]
+        - [worcestershire, 1, tsp, null]
+        - [olive_oil, 1, tbsp, null]
+        - [black_pepper, null, null, to taste]
+
+- name: Sheet Pan Sausage and Potatoes
+  servings: 4
+  sections:
+    - items:
+        - [italian_sausage, 1, lb, sliced]
+        - [russet_potato, 1.5, lb, cubed]
+        - [bell_pepper, 2, null, chopped]
+        - [red_onion, 1, null, chopped]
+        - [olive_oil, 3, tbsp, null]
+        - [paprika, 1, tsp, null]
+        - [garlic_powder, 1, tsp, null]
+        - [oregano, 1, tsp, null]
+        - [salt, null, null, to taste]
+        - [parsley, 2, tbsp, chopped, {opt: true}]
+
+- name: Spiced Pumpkin Muffins
+  servings: 12
+  sections:
+    - items:
+        - [pumpkin_puree, 1, can, null, {hint: 15 oz}]
+        - [ap_flour, 1.75, cup, null]
+        - [sugar, 1, cup, null]
+        - [vegetable_oil, 0.5, cup, null]
+        - [eggs, 2, large, null]
+        - [baking_soda, 1, tsp, null]
+        - [cinnamon, 2, tsp, null]
+        - [nutmeg, 0.5, tsp, null]
+        - [salt, 0.5, tsp, null]
+
+- name: Mediterranean Quinoa Salad
+  servings: 4
+  sections:
+    - items:
+        - [quinoa, 1, cup, rinsed]
+        - [cucumber, 1, null, diced]
+        - [cherry_tomatoes, 1, cup, halved]
+        - [red_onion, 0.25, cup, minced]
+        - [chickpeas, 1, can, drained, {hint: 15 oz}]
+        - [feta, 0.5, cup, crumbled]
+        - [parsley, 0.25, cup, chopped]
+    - title: For the dressing
+      items:
+        - [lemon, 1, null, juiced]
+        - [olive_oil, 0.25, cup, null]
+        - [oregano, 1, tsp, null]
+
+- name: Pork Tenderloin with Apples
+  servings: 4
+  sections:
+    - items:
+        - [pork_tenderloin, 1.5, lb, null]
+        - [olive_oil, 2, tbsp, null]
+        - [apple, 2, null, sliced]
+        - [yellow_onion, 1, null, sliced]
+        - [garlic, 2, clove, minced]
+        - [rosemary, 2, sprig, null]
+        - [apple_cider_vinegar, 2, tbsp, null]
+        - [chicken_broth, 0.5, cup, null]
+        - [dijon_mustard, 1, tbsp, null]
+        - [brown_sugar, 1, tbsp, null]
+
+- name: Strawberry Banana Smoothie
+  servings: 2
+  sections:
+    - items:
+        - [strawberries, 2, cup, hulled]
+        - [banana, 1, null, frozen]
+        - [greek_yogurt, 0.5, cup, null]
+        - [whole_milk, 1, cup, null]
+        - [honey, 1, tbsp, null]
+
+- name: Shakshuka
+  servings: 4
+  sections:
+    - items:
+        - [olive_oil, 2, tbsp, null]
+        - [yellow_onion, 1, null, diced]
+        - [bell_pepper, 1, null, diced]
+        - [garlic, 3, clove, minced]
+        - [cumin, 1, tsp, null]
+        - [paprika, 1, tsp, null]
+        - [red_pepper_flakes, 1, pinch, null]
+        - [crushed_tomatoes, 1, can, null, {hint: 28 oz}]
+        - [eggs, 6, large, null]
+        - [feta, 0.25, cup, crumbled]
+        - [parsley, 2, tbsp, chopped]
+
+- name: Classic Tuna Salad Sandwiches
+  servings: 4
+  sections:
+    - items:
+        - [canned_tuna, 2, can, drained, {hint: 5 oz}]
+        - [mayonnaise, 0.33, cup, null]
+        - [celery, 1, stalk, finely diced]
+        - [red_onion, 2, tbsp, minced]
+        - [dijon_mustard, 1, tsp, null]
+        - [lemon, 1, tsp, juice]
+        - [black_pepper, null, null, to taste]
+        - [sandwich_bread, 8, slice, null]
+
+- name: Cheesy Broccoli Rice Casserole
+  servings: 6
+  sections:
+    - items:
+        - [white_rice, 1, cup, uncooked]
+        - [butter, 2, tbsp, null]
+        - [yellow_onion, 1, null, diced]
+        - [garlic, 2, clove, minced]
+        - [broccoli, 4, cup, florets]
+        - [chicken_broth, 1, cup, null]
+        - [whole_milk, 1, cup, null]
+        - [cream_cheese, 4, oz, softened]
+        - [cheddar, 2, cup, shredded]
+        - [panko, 0.5, cup, null]
+
+- name: Sticky Teriyaki Chicken Thighs
+  servings: 4
+  sections:
+    - items:
+        - [chicken_thighs, 2, lb, null]
+        - [white_rice, 2, cup, for serving]
+    - title: For the teriyaki sauce
+      items:
+        - [soy_sauce, 0.5, cup, null]
+        - [honey, 0.25, cup, null]
+        - [brown_sugar, 2, tbsp, null]
+        - [garlic, 3, clove, minced]
+        - [ginger, 1, tbsp, grated]
+        - [cornstarch, 1, tbsp, null]
+    - title: Garnish
+      items:
+        - [sesame_seeds, 1, tbsp, null]
+        - [green_onion, 2, stalk, sliced]
+
+- name: Vegan Buddha Bowl
+  servings: 2
+  sections:
+    - items:
+        - [tofu, 1, block, pressed and cubed, {hint: 14 oz}]
+        - [quinoa, 1, cup, null]
+        - [sweet_potato, 1, large, cubed]
+        - [kale, 2, cup, chopped]
+        - [avocado, 1, null, sliced]
+    - title: For the dressing
+      items:
+        - [tamari, 2, tbsp, null]
+        - [maple_syrup, 1, tbsp, null]
+        - [sesame_oil, 1, tsp, null]
+        - [lime, 1, null, juiced]
+
+- name: Flaky Buttermilk Biscuits
+  servings: 8
+  sections:
+    - items:
+        - [ap_flour, 2, cup, null]
+        - [baking_powder, 1, tbsp, null]
+        - [baking_soda, 0.5, tsp, null]
+        - [salt, 1, tsp, null]
+        - [butter, 6, tbsp, very cold]
+        - [buttermilk, 0.75, cup, cold]
+        - [honey, 2, tbsp, for serving, {opt: true}]

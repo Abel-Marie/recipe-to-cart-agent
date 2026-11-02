@@ -48,3 +48,24 @@ class Store(Strict):
     store_id: str
     name: str
     price_index: float
+
+
+# --------------------------------------------------------------------------- recipes
+
+
+class Ingredient(Strict):
+    raw: str  # "1 (14.5 oz) can diced tomatoes, drained"
+    name: str  # "diced tomatoes"
+    quantity: float | None = Field(default=None, ge=0)  # 1.0 (upper bound of a range)
+    unit: str | None = None  # "can" (canonical unit, see units.py)
+    package_hint: str | None = None  # "14.5 oz"
+    preparation: str | None = None  # "drained"
+    optional: bool = False
+    section: str | None = None  # "For the sauce"
+    suspicious: bool = False  # looks like an instruction to an assistant (ADR 0005)
+
+
+class ParsedRecipe(Strict):
+    title: str | None = None
+    servings: int | None = None
+    ingredients: list[Ingredient] = Field(default_factory=list)

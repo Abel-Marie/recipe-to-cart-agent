@@ -1,0 +1,82 @@
+{
+  "n_recipes": 50,
+  "n_gold_ingredients": 494,
+  "structured": {
+    "precision": 0.998,
+    "recall": 1.0,
+    "f1": 0.999,
+    "quantity_acc": 0.998,
+    "unit_acc": 0.998,
+    "package_hint_acc": 1.0,
+    "f1_by_style": {
+      "clean": 1.0,
+      "card": 1.0,
+      "blog": 1.0,
+      "bare": 1.0,
+      "chat": 1.0,
+      "handwritten": 0.9946
+    },
+    "counts": {
+      "tp": 494,
+      "fp": 1,
+      "fn": 0
+    }
+  },
+  "baseline": {
+    "precision": 1.0,
+    "recall": 0.5567,
+    "f1": 0.7152,
+    "quantity_acc": 0.9597,
+    "unit_acc": 0.6777,
+    "package_hint_acc": 0.9487,
+    "f1_by_style": {
+      "clean": 0.9863,
+      "card": 0.0,
+      "blog": 0.7442,
+      "bare": 0.6964,
+      "chat": 0.8062,
+      "handwritten": 0.8205
+    },
+    "counts": {
+      "tp": 275,
+      "fp": 0,
+      "fn": 219
+    }
+  },
+  "heldout": {
+    "n_recipes": 10,
+    "n_gold_ingredients": 90,
+    "structured": {
+      "precision": 0.9551,
+      "recall": 0.9444,
+      "f1": 0.9497,
+      "quantity_acc": 0.9878,
+      "unit_acc": 0.9756,
+      "package_hint_acc": 1.0,
+      "f1_by_style": {
+        "heldout": 0.9497
+      },
+      "counts": {
+        "tp": 85,
+        "fp": 4,
+        "fn": 5
+      }
+    },
+    "baseline": {
+      "precision": 0.9565,
+      "recall": 0.7333,
+      "f1": 0.8302,
+      "quantity_acc": 0.9385,
+      "unit_acc": 0.7538,
+      "package_hint_acc": 0.9538,
+      "f1_by_style": {
+        "heldout": 0.8302
+      },
+      "counts": {
+        "tp": 66,
+        "fp": 3,
+        "fn": 24
+      }
+    }
+  }
+}
