@@ -54,11 +54,29 @@ def _hinted(ing: Ingredient) -> tuple[float | None, str | None]:
     return ing.quantity, ing.unit
 
 
+async def call_retrying(
+    client: ToolClient, tool: str, args: dict[str, Any], *, caller: str
+) -> dict[str, Any]:
+    """One tool call with the configured number of retries on transient failures.
+
+    Used by the non-agentic steps (normalize, verify); shoppers use BudgetedCaller instead.
+    """
+    retries = client.settings.tool_retries
+    for attempt in range(retries + 1):
+        try:
+            return await client.call(tool, args, caller=caller)
+        except TransientToolError:
+            if attempt == retries:
+                raise
+    raise AssertionError("unreachable")  # pragma: no cover
+
+
 async def _convert(
     client: ToolClient, qty: float, unit: str | None, name: str
 ) -> tuple[dict[str, Any] | None, str | None]:
     try:
-        return await client.call(
+        return await call_retrying(
+            client,
             "convert_units",
             {"quantity": qty, "from_unit": unit, "ingredient": name},
             caller="normalize",
@@ -252,8 +270,8 @@ async def _batched(
 ) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for i in range(0, len(skus), _BATCH):
-        res = await client.call(
-            tool, {"store_id": store_id, "skus": skus[i : i + _BATCH]}, caller="verify"
+        res = await call_retrying(
+            client, tool, {"store_id": store_id, "skus": skus[i : i + _BATCH]}, caller="verify"
         )
         out.update({item["sku"]: item for item in res["items"]})
     return out
@@ -272,13 +290,28 @@ async def verify(
     if not lines:
         return [], violations, removed
     skus = list(dict.fromkeys(ln.sku for ln in lines))
-    prices = await _batched(client, "get_price", req.store_id, skus)
-    stock = await _batched(client, "check_inventory", req.store_id, skus)
+    try:
+        prices = await _batched(client, "get_price", req.store_id, skus)
+        stock = await _batched(client, "check_inventory", req.store_id, skus)
+    except (ToolError, TransientToolError) as exc:
+        # fail closed: a line that cannot be re-priced is not put in the cart
+        for ln in lines:
+            violations.append(
+                Violation(kind="unverified", ingredient=ln.ingredient, sku=ln.sku, detail=str(exc))
+            )
+            removed.append(f"{ln.ingredient}: removed by verify (unverified)")
+        return [], violations, removed
     products: dict[str, dict[str, Any] | None] = {}
+    unverified: set[str] = set()
     for sku in skus:
         try:
-            products[sku] = await client.call("get_product", {"sku": sku}, caller="verify")
-        except (ToolError, TransientToolError):
+            products[sku] = await call_retrying(
+                client, "get_product", {"sku": sku}, caller="verify"
+            )
+        except TransientToolError:
+            products[sku] = None
+            unverified.add(sku)
+        except ToolError:
             products[sku] = None
     requested = {n.name for n in normalized}
 
@@ -293,6 +326,9 @@ async def verify(
 
         product = products.get(ln.sku)
         price = prices.get(ln.sku, {})
+        if ln.sku in unverified:
+            bad("unverified", "product record unavailable after retries")
+            continue
         if product is None or not price.get("carried"):
             bad("sku_not_in_store", f"{ln.sku} is not sold at {req.store_id}")
             continue

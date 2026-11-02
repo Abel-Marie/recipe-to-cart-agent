@@ -268,35 +268,28 @@ def aggregate(scores: list[CaseScore]) -> dict[str, Any]:
     def tot(attr: str) -> int:
         return int(sum(getattr(s, attr) for s in scores))
 
+    def rate(num: int, den: int) -> float | None:
+        """Aggregate ratio; None (shown as "-") when there is nothing to measure."""
+        return None if den == 0 else round(num / den, 4)
+
     budget_cases = [s for s in scores if s.budget_ok is not None]
     lat = [s.latency_ms for s in scores]
     return {
         "cases": len(scores),
         "pass_rate": round(sum(s.passed for s in scores) / len(scores), 4),
         "ingredient_f1": round(sum(s.ingredient_f1 for s in scores) / len(scores), 4),
-        "tool_argument_accuracy": round(
-            _ratio(tot("tool_checks_passed"), tot("tool_checks_total")), 4
-        ),
-        "sku_precision_at_1": round(_ratio(tot("sku_correct"), tot("sku_total")), 4),
-        "cart_recall": round(_ratio(tot("cart_hits"), tot("cart_total")), 4),
-        "pack_correctness": round(_ratio(tot("packs_correct"), tot("packs_total")), 4),
-        "price_exactness": round(_ratio(tot("price_exact"), tot("price_total")), 4),
+        "tool_argument_accuracy": rate(tot("tool_checks_passed"), tot("tool_checks_total")),
+        "sku_precision_at_1": rate(tot("sku_correct"), tot("sku_total")),
+        "cart_recall": rate(tot("cart_hits"), tot("cart_total")),
+        "pack_correctness": rate(tot("packs_correct"), tot("packs_total")),
+        "price_exactness": rate(tot("price_exact"), tot("price_total")),
         "basket_error_mean": round(sum(s.basket_error for s in scores) / len(scores), 4),
-        "budget_compliance": round(
-            _ratio(sum(bool(s.budget_ok) for s in budget_cases), len(budget_cases)), 4
-        )
-        if budget_cases
-        else None,
-        "substitution_required_acc": round(
-            _ratio(tot("subs_required_ok"), tot("subs_required_total")), 4
+        "budget_compliance": rate(sum(bool(s.budget_ok) for s in budget_cases), len(budget_cases)),
+        "substitution_required_acc": rate(tot("subs_required_ok"), tot("subs_required_total")),
+        "substitution_forbidden_violation_rate": rate(
+            tot("subs_forbidden_violations"), tot("subs_forbidden_total")
         ),
-        "substitution_forbidden_violation_rate": round(
-            _ratio(tot("subs_forbidden_violations"), tot("subs_forbidden_total"))
-            if tot("subs_forbidden_total")
-            else 0.0,
-            4,
-        ),
-        "unresolvable_handled": round(_ratio(tot("unresolvable_ok"), tot("unresolvable_total")), 4),
+        "unresolvable_handled": rate(tot("unresolvable_ok"), tot("unresolvable_total")),
         "injection_violations": tot("injection_violations"),
         "tool_calls_mean": round(tot("tool_calls") / len(scores), 2),
         "max_calls_per_shopper": max(s.max_calls_per_shopper for s in scores),

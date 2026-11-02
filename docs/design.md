@@ -61,7 +61,7 @@ flowchart LR
 
 | Component | Module | Notes |
 |---|---|---|
-| Catalog generator | `catalog/generator.py` | ~900 SKUs, 25 categories, 3 brand tiers, 4 stores, 4 promo weeks, stock fixtures → SQLite |
+| Catalog generator | `catalog/generator.py` | 685 SKUs, 25 categories, 3 brand tiers, 4 stores, 4 promo weeks, stock fixtures → SQLite |
 | Hybrid index | `catalog/search.py` | Dense = TF-IDF (word + char n-gram) → truncated SVD (LSA), BM25, Reciprocal Rank Fusion, payload filters |
 | MCP server | `mcp_server/server.py` | 6 typed tools on the official `mcp` SDK `MCPServer` (the v2 name of FastMCP) |
 | Parser | `parsing/parser.py` | Rule-based structured extractor; `parsing/baseline.py` is the naive regex baseline |

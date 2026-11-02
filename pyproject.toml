@@ -1,6 +1,6 @@
 [project]
 name = "recipe-to-cart-agent"
-version = "0.1.0"
+version = "1.0.0"
 description = "Turn a messy recipe into a store-specific, exactly priced shopping cart via bounded MCP tool-calling agents."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

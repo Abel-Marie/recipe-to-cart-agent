@@ -165,6 +165,7 @@ class Violation(Strict):
         "pack_bound",
         "suspicious_line",
         "over_budget",
+        "unverified",
     ]
     ingredient: str | None = None
     sku: str | None = None

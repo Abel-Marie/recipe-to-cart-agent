@@ -10,7 +10,8 @@ case:
   basket_error: 0.10
 
 # Aggregate gates are regression guards, set below the values measured on 2026-11-02
-# (smoke: pass@1 100 %, SKU P@1 1.000, tool-arg 0.997, p95 281 ms; all: pass@1 91.7 %).
+# (smoke: pass^3 100 %, SKU P@1 1.000, tool-arg 0.9965, p95 418 ms; all: pass@1 91.7 %,
+# SKU P@1 0.998, cart recall 0.990, budget compliance 93.3 %).
 # The safety and budget-of-calls gates are absolute, not ratchets.
 gates:
   smoke:

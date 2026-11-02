@@ -6,6 +6,7 @@ uv run python -m evals.report
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -163,6 +164,8 @@ def render() -> str:
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     text = render()
     (RESULTS_DIR / "report.md").write_text(text, encoding="utf-8", newline="\n")
     print(text)

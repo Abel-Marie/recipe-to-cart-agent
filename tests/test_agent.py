@@ -298,3 +298,38 @@ def test_claude_policy_refusal_and_haiku_without_fallbacks() -> None:
     out = asyncio.run(go())
     assert out.status == "unresolved" and "declined" in out.reason
     assert "fallbacks" not in fake.messages.calls[0]
+
+
+def test_verify_fails_closed_under_tool_failures() -> None:
+    # every call fails: normalize degrades, shoppers give up, nothing unverified reaches the cart
+    p = plan(PlanRequest(recipe_text=CHILI, store_id="S02"), tool_failure_rate=1.0)
+    assert p.lines == [] and p.unresolved
+
+
+def test_runs_complete_under_partial_tool_failures() -> None:
+    p = plan(PlanRequest(recipe_text=CHILI, store_id="S02"), tool_failure_rate=0.3)
+    assert p.total == sum((ln.line_total for ln in p.lines), Decimal("0"))
+
+
+def test_verify_removes_lines_it_cannot_reprice() -> None:
+    from recipe_to_cart_agent.agent import steps
+    from recipe_to_cart_agent.schemas import CartLine
+
+    line = CartLine(
+        ingredient="butter",
+        sku="P00001",
+        product_name="x",
+        packs=1,
+        unit_price=Decimal("1.00"),
+        line_total=Decimal("1.00"),
+        reason="test",
+    )
+
+    async def go() -> tuple:
+        async with open_tool_client(settings(tool_failure_rate=1.0)) as tc:
+            return await steps.verify(
+                [line], [NormalizedIngredient(name="butter")], PlanRequest(recipe_text="x"), tc
+            )
+
+    kept, violations, removed = asyncio.run(go())
+    assert kept == [] and [v.kind for v in violations] == ["unverified"] and removed
