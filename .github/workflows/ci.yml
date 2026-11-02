@@ -19,3 +19,7 @@ jobs:
       - run: uv run pytest
       - name: Pricing engine must stay at 100% line coverage (ADR 0002)
         run: uv run pytest tests/test_pricing.py --cov=recipe_to_cart_agent.pricing --cov-fail-under=100
+      - name: Generate the seeded catalog
+        run: uv run python -m recipe_to_cart_agent.catalog.generator
+      - name: Eval gate (15-case smoke suite, pass^3, thresholds.yaml)
+        run: uv run python -m evals.run --suite smoke --agent agent --runs 3 --gate
