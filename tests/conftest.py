@@ -9,6 +9,7 @@ import pytest
 # Tests run against a freshly generated catalog in a temp dir (never the developer's data/).
 _TMP = Path(tempfile.mkdtemp(prefix="r2c-test-"))
 os.environ["R2C_CATALOG_PATH"] = str(_TMP / "catalog.sqlite")
+os.environ["R2C_TRACE_PATH"] = str(_TMP / "traces")
 os.environ.setdefault("R2C_POLICY", "deterministic")
 os.environ.pop("ANTHROPIC_API_KEY", None)
 

@@ -1,1 +1,8 @@
 """Recipe-to-cart shopping agent."""
+
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("recipe-to-cart-agent")
+except PackageNotFoundError:  # pragma: no cover - source checkout without install
+    __version__ = "0.0.0"

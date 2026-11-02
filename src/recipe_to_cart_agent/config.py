@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     data_dir: Path = REPO_ROOT / "data"
     catalog_path: Path | None = None  # override for the generated SQLite catalog
+    trace_path: Path | None = None  # override for the JSONL trace directory
     seed: int = 42
     promo_week: int = Field(default=1, ge=1, le=4)
     default_store: str = "S02"
@@ -52,7 +53,7 @@ class Settings(BaseSettings):
 
     @property
     def trace_dir(self) -> Path:
-        return self.data_dir / "traces"
+        return self.trace_path or self.data_dir / "traces"
 
 
 @lru_cache(maxsize=1)
