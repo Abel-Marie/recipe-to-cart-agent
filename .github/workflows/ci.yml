@@ -15,7 +15,7 @@ jobs:
       - run: uv sync --all-groups
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy src
+      - run: uv run mypy src evals
       - run: uv run pytest
       - name: Pricing engine must stay at 100% line coverage (ADR 0002)
         run: uv run pytest tests/test_pricing.py --cov=recipe_to_cart_agent.pricing --cov-fail-under=100

@@ -1,10 +1,13 @@
-.PHONY: setup data run api ui mcp eval eval-smoke experiments test coverage lint format typecheck reproduce clean
+.PHONY: setup data dataset run api ui mcp eval eval-smoke experiments test coverage lint format typecheck reproduce clean
 
 setup:
 	uv sync --all-groups
 
 data:
 	uv run python -m recipe_to_cart_agent.catalog.generator
+
+dataset: data
+	uv run python -m evals.build_dataset
 
 run:
 	uv run r2c plan --file examples/weeknight_chili.txt --store S02 --servings 6
@@ -41,14 +44,14 @@ coverage:
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
-	uv run mypy src
+	uv run mypy src evals
 
 format:
 	uv run ruff format .
 	uv run ruff check --fix .
 
 typecheck:
-	uv run mypy src
+	uv run mypy src evals
 
 reproduce: setup data test eval experiments
 
