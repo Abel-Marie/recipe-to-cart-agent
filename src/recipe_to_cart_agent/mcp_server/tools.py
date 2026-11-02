@@ -104,6 +104,7 @@ class ConversionResult(Strict):
     from_unit: str | None
     ingredient: str | None
     matched_ingredient: str | None
+    matched_name: str | None = None
     method: str
 
 
@@ -279,5 +280,6 @@ class GroceryTools:
             from_unit=from_unit,
             ingredient=ingredient,
             matched_ingredient=key,
+            matched_name=info.name if info else None,
             method=conv.method,
         )

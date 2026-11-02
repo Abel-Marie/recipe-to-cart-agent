@@ -17,7 +17,9 @@ from recipe_to_cart_agent.pricing.promotions import ZERO, line_total
 from recipe_to_cart_agent.schemas import Promotion
 
 DEFAULT_MAX_PACKS = 24
-_EPS = 1e-9
+# Pack sizes are stored rounded (a "14.5 oz" can is 411 g; 14.5 oz is 411.07 g), so a cover may
+# fall short of the requirement by up to 1 % - nobody buys a third can for 0.07 g.
+COVER_TOLERANCE = 0.01
 
 
 @dataclass(frozen=True)
@@ -48,7 +50,7 @@ class Cover:
 
     @property
     def waste(self) -> float:
-        return 0.0 if self.required is None else self.covered - self.required
+        return 0.0 if self.required is None else max(self.covered - self.required, 0.0)
 
     @property
     def packs(self) -> int:
@@ -73,7 +75,7 @@ def _cover(parts: list[tuple[Offer, int]], required: float | None) -> Cover:
 
 
 def packs_needed(required: float, size: float) -> int:
-    return max(1, math.ceil(required / size - _EPS))
+    return max(1, math.ceil(required / size - COVER_TOLERANCE))
 
 
 def min_cost_cover(

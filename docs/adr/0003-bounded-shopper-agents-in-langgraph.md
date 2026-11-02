@@ -20,10 +20,13 @@ is fast but cannot react to out-of-stock items, diet conflicts or poor search re
   returns what it has with an `unresolved` reason instead of raising.
 - Shoppers run concurrently with `asyncio` under a semaphore (`R2C_MAX_CONCURRENCY`, default
   8). Setting it to 1 gives sequential shoppers for the latency experiment.
-- The shopper policy (deterministic): `search_products` (store + dietary filter) →
-  `check_inventory` on matching candidates → if none usable, `find_substitutes` → search →
-  inventory for the first substitute → `get_price` on the usable candidates. The policy chooses
-  candidates; the optimiser chooses packs.
+- The shopper policy (deterministic): `search_products` (store filter, *no* dietary filter, so a
+  diet conflict is visible) → keep hits that are the same item as the ingredient (title tokens
+  vs the recipe name or the KB-normalized name) → if the item violates the diet, search again
+  with the dietary filter for a compliant variant of the same item (gluten-free spaghetti) →
+  `check_inventory` → `get_price`. If the item violates the diet or is out of stock:
+  `find_substitutes` → search → inventory → price for the first substitute (its ratio converts
+  the quantity). The policy chooses candidates; the optimiser chooses packs.
 - `agent/fixed_pipeline.py` is the non-agentic baseline: the same parse/normalize, then
   `search_products` top-1 → `get_price` → optimise, with no inventory check, no candidate
   filtering and no substitution.

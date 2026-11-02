@@ -104,6 +104,7 @@ def test_convert_units_tool() -> None:
         "from_unit": "sticks",
         "ingredient": "butter",
         "matched_ingredient": "butter",
+        "matched_name": "Unsalted Butter",
         "method": "portion:stick",
     }
     with pytest.raises(ToolError, match="cannot convert"):

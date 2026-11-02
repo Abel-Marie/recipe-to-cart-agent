@@ -21,7 +21,8 @@ mistakes, and a promotion such as "2 for $5" interacts non-linearly with pack co
   `AMOUNT_OFF` (`$1.00` off each, floored at zero).
 - **Pack optimiser** (`pricing/optimizer.py`): minimum-cost cover of the required quantity using
   up to two distinct SKUs of the same item, bounded pack counts and stock; ties broken by least
-  waste, then fewer packs, then SKU id. Items with no quantity ("salt to taste") get the
+  waste, then fewer packs, then SKU id. A cover may fall short by up to 1 % because pack sizes
+  are stored rounded (a "14.5 oz" can is 411 g; 14.5 oz is 411.07 g). Items with no quantity ("salt to taste") get the
   cheapest single pack.
 - **Budget swaps** (`pricing/budget.py`): if the basket exceeds the budget, repeatedly apply the
   alternative with the largest saving (cheaper tier or substitute) until within budget or no

@@ -184,6 +184,8 @@ def convert(
             raise ConversionError(f"cannot convert '{u}' to '{target}' without an ingredient")
         return Conversion(round(pint_convert(quantity, u, target), 4), target, "pint")
 
+    if quantity == 0:  # "salt to taste": nothing to convert, but report the base unit
+        return Conversion(0.0, info.unit, "zero")
     base_qty, method = _to_base(quantity, u, info)
     if target is None or target == info.unit or (target == "each" and info.unit == "ct"):
         return Conversion(round(base_qty, 4), info.unit, method)

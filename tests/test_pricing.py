@@ -73,9 +73,9 @@ def test_promo_edge_cases() -> None:
 
 def test_packs_needed() -> None:
     assert packs_needed(454, 454) == 1
-    assert packs_needed(455, 454) == 2
+    assert packs_needed(460, 454) == 2
     assert packs_needed(0.1, 454) == 1
-    assert packs_needed(900.0000000001, 450) == 2  # float noise tolerated
+    assert packs_needed(822.1, 411) == 2  # within the 1 % cover tolerance
 
 
 def test_single_sku_minimum_cost() -> None:
