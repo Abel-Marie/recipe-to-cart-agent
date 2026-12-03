@@ -1,5 +1,4 @@
 # recipe-to-cart-agent
-[![ci](https://github.com/Abel-Marie/recipe-to-cart-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Abel-Marie/recipe-to-cart-agent/actions/workflows/ci.yml)
 
 Paste a messy recipe (a blog post with a life story on top, a bare ingredient list, or "tacos for 6,
 no dairy") and get a **store-specific, exactly priced shopping cart**: a real SKU for every line,
