@@ -9,10 +9,12 @@ from typing import Literal
 from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from recipe_to_cart_agent.schemas import DietaryTag
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 STORE_IDS: tuple[str, ...] = ("S01", "S02", "S03", "S04")
-DIETARY_TAGS: tuple[str, ...] = ("vegan", "vegetarian", "gluten_free", "dairy_free")
+DIETARY_TAGS: tuple[DietaryTag, ...] = ("vegan", "vegetarian", "gluten_free", "dairy_free")
 CLAUDE_MODELS: tuple[str, ...] = ("claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5")
 
 

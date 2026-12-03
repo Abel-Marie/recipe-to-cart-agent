@@ -153,7 +153,7 @@ class GroceryTools:
         for t in dietary or []:
             if t not in DIETARY_TAGS:
                 raise ToolInputError(f"unknown dietary tag '{t}'; valid: {list(DIETARY_TAGS)}")
-            out.append(t)  # type: ignore[arg-type]
+            out.append(t)
         return out
 
     @staticmethod
